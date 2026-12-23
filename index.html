@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vu Khanh Tung — Intern Unity Developer Portfolio</title>
+  <meta name="description" content="Unity Developer portfolio of Vu Khanh Tung (Hanoi, Vietnam) — mobile 2D puzzle and 3D Unity (C#) gameplay, UI polish, Google AdMob/UMP & Unity IAP v5 SDK integration." />
+  <link rel="icon" type="image/svg+xml" href="./img/app-icon.svg" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-tint: #eef3f9;
+      --primary: #1e3a5f;
+      --primary-dark: #142842;
+      --accent: #c8553d;
+      --accent-dark: #a6412c;
+      --ink: #1e242c;
+      --muted: #566270;
+      --border: #dde4ee;
+      --shadow: 0 12px 30px rgba(24, 46, 74, 0.08);
+      --shadow-sm: 0 4px 14px rgba(24, 46, 74, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef3f9 0%, var(--bg) 320px, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+      font-size: 0.88em;
+      background: var(--surface-tint);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      transition: background 0.15s ease;
+    }
+    .nav a:hover {
+      background: var(--surface-tint);
+      text-decoration: none;
+    }
+    .nav a.nav-cta {
+      background: var(--primary);
+      color: #fff;
+    }
+    .nav a.nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fdf0ec;
+      color: var(--accent-dark);
+      border: 1px solid #f4cbc0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(200, 85, 61, 0.24);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-dark:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--surface-tint);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #e2ebf6; }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .hl-item {
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .hl-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hl-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-head {
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      color: var(--primary);
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .project-banner {
+      width: 100%;
+      aspect-ratio: 1024 / 500;
+      background: #f5e6cf;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .project-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-body {
+      padding: 26px 30px 30px;
+    }
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .project-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      display: block;
+    }
+    .project-title-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .badge-accent {
+      background: #fdf0ec;
+      color: var(--accent-dark);
+      border-color: #f4cbc0;
+    }
+    .project-title-wrap h3 {
+      margin: 0 0 5px;
+      font-size: 1.45rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .project-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0 18px;
+    }
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: #f4f7fb;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+    }
+
+    /* Screenshot Gallery */
+    .gallery-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 20px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .shot {
+      margin: 0;
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 7px 7px 9px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .shot-img {
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f4e6cf;
+    }
+    .shot-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot figcaption {
+      margin-top: 7px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Contribution boxes */
+    .contrib-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .contrib-box {
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .contrib-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+    .contrib-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--ink);
+    }
+    .contrib-box li {
+      margin-bottom: 6px;
+    }
+    .contrib-box li:last-child { margin-bottom: 0; }
+
+    /* SDK Breakdown Section */
+    .sdk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .card li { margin-bottom: 6px; }
+    .card li:last-child { margin-bottom: 0; }
+
+    /* Skills & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    .skill-group {
+      margin-bottom: 12px;
+    }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .skill-group span {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .edu-block {
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: #fafbfd;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 12px;
+    }
+    .edu-block:last-child { margin-bottom: 0; }
+    .edu-block h4 {
+      margin: 0 0 2px;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+    .edu-block p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 22px 20px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sdk-grid, .contrib-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 24px 20px; }
+      .project-body { padding: 20px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Vu Khanh Tung</span>
+      </a>
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#sdk">SDK Integration</a>
+        <a href="#skills">Skills &amp; Education</a>
+        <a href="https://github.com/tungvu373" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:tungvu424@gmail.com" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Introduction">
+      <div class="status-pill">Seeking Full-Time Intern Unity Developer &bull; Hanoi</div>
+      <h1>Vu Khanh Tung &mdash; Unity Developer</h1>
+      <p class="hero-sub">
+        Game Programming student at <strong>FPT Polytechnic College</strong> with a graduated background in <strong>Graphic Design (UTEHY)</strong>. I build 2D puzzle and 3D gameplay systems in Unity (C#), polish mobile UI &amp; animations, integrate Google AdMob / Unity IAP SDKs, and prepare Android builds for Google Play.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">View Game Projects</a>
+        <a class="btn btn-dark" href="https://github.com/tungvu373" target="_blank" rel="noopener noreferrer">GitHub (@tungvu373)</a>
+        <a class="btn btn-outline" href="mailto:tungvu424@gmail.com">tungvu424@gmail.com</a>
+      </div>
+      <div class="highlights">
+        <div class="hl-item">
+          <div class="hl-label">Core Engine</div>
+          <div class="hl-val">Unity 6 &bull; C# (2D &amp; 3D)</div>
+        </div>
+        <div class="hl-item">
+          <div class="hl-label">Mobile SDKs</div>
+          <div class="hl-val">AdMob + UMP &bull; IAP v5</div>
+        </div>
+        <div class="hl-item">
+          <div class="hl-label">Store Experience</div>
+          <div class="hl-val">Google Play Closed Testing</div>
+        </div>
+        <div class="hl-item">
+          <div class="hl-label">Dual Strength</div>
+          <div class="hl-val">C# Coding + Graphic Design</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-label="Featured Game Projects">
+      <div class="section-head">
+        <h2>Featured Game Projects</h2>
+        <p>Each project below explicitly separates the parts I personally implemented.</p>
+      </div>
+
+      <!-- PROJECT 1: BENTO MASTER -->
+      <article class="project-card" id="bento-master">
+        <div class="project-banner">
+          <img src="./img/feature-graphic.svg" alt="Bento Master — 2D Japanese Bento Packing Puzzle banner" width="1024" height="500" />
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <img class="project-icon" src="./img/app-icon.svg" alt="Bento Master App Icon" width="72" height="72" />
+            <div class="project-title-wrap">
+              <div class="tag-row">
+                <span class="badge badge-accent">Freelance / Solo Unity Developer</span>
+                <span class="badge">Client: CDĐ Studio</span>
+                <span class="badge">Google Play Closed Testing (v1.0.0)</span>
+              </div>
+              <h3>Bento Master &mdash; 2D Bento Packing Puzzle (Android)</h3>
+              <p class="project-lead">
+                A cozy Japanese bento-packing mobile puzzle game with 35 levels across 5 chapters, a custom My Bento decorating studio, and full AdMob + Unity IAP mobile monetization setup. Source code is kept private per client handover.
+              </p>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">Unity 6 (URP 2D)</span>
+            <span class="chip">C# &amp; UniTask</span>
+            <span class="chip">PrimeTween</span>
+            <span class="chip">uGUI &amp; Safe Area</span>
+            <span class="chip">Google AdMob v11.7 + UMP</span>
+            <span class="chip">Unity IAP v5.1.2</span>
+            <span class="chip">SpriteAtlas &amp; ASTC</span>
+            <span class="chip">Android ARM64 AAB</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 10px;">
+            <a class="btn btn-primary" href="https://youtube.com/shorts/uDMM0SZkXUE" target="_blank" rel="noopener noreferrer">&#9654; Watch Gameplay Demo (YouTube)</a>
+            <a class="btn btn-outline" href="#sdk">Read SDK Integration Breakdown</a>
+            <a class="btn btn-outline" href="mailto:tungvu424@gmail.com?subject=Request%20Bento%20Master%20Test%20APK">Request Android Test APK</a>
+          </div>
+
+          <div class="gallery-title">In-Game Screenshots (Real Android Portrait UI)</div>
+          <div class="gallery">
+            <figure class="shot">
+              <div class="shot-img"><img src="./img/screen-1-home.svg" alt="Bento Master Home Screen" width="480" height="853" loading="lazy" /></div>
+              <figcaption>Home &amp; My Bento</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-img"><img src="./img/screen-2-gameplay.svg" alt="Bento Master Puzzle Gameplay" width="480" height="853" loading="lazy" /></div>
+              <figcaption>Packing Gameplay</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-img"><img src="./img/screen-3-studio.svg" alt="My Bento Decorate Studio" width="480" height="853" loading="lazy" /></div>
+              <figcaption>Decorate Studio</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-img"><img src="./img/screen-4-chapters.svg" alt="Chapters and Level Map" width="480" height="853" loading="lazy" /></div>
+              <figcaption>35 Levels / 5 Chapters</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-img"><img src="./img/screen-5-win.svg" alt="Level Clear Celebration" width="480" height="853" loading="lazy" /></div>
+              <figcaption>Win Celebration</figcaption>
+            </figure>
+          </div>
+
+          <div class="contrib-grid">
+            <div class="contrib-box">
+              <h4>What I Built &mdash; Gameplay, Levels &amp; UI</h4>
+              <ul>
+                <li>Implemented 2D grid drag-and-drop &amp; 90&deg; rotation polyomino packing across <strong>35 levels (5 Chapters)</strong> with 1&ndash;3 star evaluation and a smart hint helper.</li>
+                <li>Built <strong>My Bento Studio</strong> allowing players to unlock and place 20 food/garnish items across 6 wooden/ceramic box themes, persisted via local JSON save/load.</li>
+                <li>Integrated art, audio/haptics, Safe Area portrait UI, and smooth panel/button/celebration tweens using <strong>PrimeTween</strong>.</li>
+              </ul>
+            </div>
+            <div class="contrib-box">
+              <h4>What I Built &mdash; Mobile Optimization &amp; Release</h4>
+              <ul>
+                <li>Packed UI and gameplay sprites into <strong>SpriteAtlases</strong>, configured <strong>ASTC</strong> texture compression, and disabled unused 3D shadows/HDR for smooth low-end Android performance (~60 MB <code>.aab</code>).</li>
+                <li>Configured signed 64-bit ARM64 release builds (Target SDK 36), added custom <code>LauncherManifest.xml</code> to strip unused <code>FOREGROUND_SERVICE</code>, and completed Google Play Closed Testing submission.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: KHI VAN CHI TU -->
+      <article class="project-card" id="khi-van-chi-tu">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <div class="tag-row">
+                <span class="badge badge-accent">Unity Gameplay Developer</span>
+                <span class="badge">School Team Project (2 Developers)</span>
+                <span class="badge">Public GitHub &bull; 106 Commits</span>
+              </div>
+              <h3>Khí Vận Chi Tử &mdash; 3D Idle Cultivation RPG (Unity 6)</h3>
+              <p class="project-lead">
+                A 3D Idle Cultivation RPG built in Unity 6 as a 2-person school project at FPT Polytechnic (<code>@tungvu373</code> &amp; <code>@vuongquan123</code>), featuring autonomous 3D flying-sword combat, skills, overworld acts, and dungeon Boss encounters.
+              </p>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">Unity 6 (3D)</span>
+            <span class="chip">C# (OOP)</span>
+            <span class="chip">UI Toolkit (UXML / USS)</span>
+            <span class="chip">Git &amp; Git LFS</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <a class="btn btn-dark" href="https://github.com/tungvu373/KhiVanChiTu" target="_blank" rel="noopener noreferrer">View Source Code on GitHub &rarr;</a>
+          </div>
+
+          <div class="contrib-grid">
+            <div class="contrib-box">
+              <h4>My Personal Contribution (Gameplay &amp; Combat)</h4>
+              <ul>
+                <li>Implemented core <strong>3D flying-sword (<em>Phi Kiếm</em>) autonomous combat</strong> behavior and unlockable active combat skills in C#.</li>
+                <li>Built monster spawning, combat state flow, and <strong>Boss encounter mechanics</strong> (including Boss shield phases) across overworld acts and dungeon scenes.</li>
+              </ul>
+            </div>
+            <div class="contrib-box">
+              <h4>Team Collaboration &amp; Workflow</h4>
+              <ul>
+                <li>Collaborated with 1 teammate (<code>@vuongquan123</code>) using Git branches and <strong>Git LFS</strong> across 106+ commits.</li>
+                <li>Connected gameplay scripts cleanly with project scenes, prefabs, and UI overlays while resolving merge conflicts and gameplay bugs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- DEDICATED SDK BREAKDOWN -->
+    <section class="section" id="sdk" aria-label="Mobile SDK Integration in Bento Master">
+      <div class="section-head">
+        <h2>How I Integrated Mobile SDKs in Bento Master</h2>
+        <p>Practical, testable Unity C# structure used for Google AdMob (UMP) and Unity IAP v5 on Android.</p>
+      </div>
+      <div class="sdk-grid">
+        <article class="card">
+          <h3>1. Google AdMob v11.7 + UMP</h3>
+          <p>Clean abstraction so gameplay code never depends directly on ad SDK calls.</p>
+          <ul>
+            <li>Defined <code>IAdsService</code> with <code>MockAdsService</code> in Unity Editor and <code>AdMobAdsService</code> on Android devices.</li>
+            <li>Runs <strong>Google UMP Consent</strong> (<code>AdConsentManager</code>) before initializing <code>MobileAds</code>.</li>
+            <li>Preloads Rewarded &amp; Interstitial ads, retries on network reconnect, and mutes game audio while full-screen ads play.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>2. Fair Ad Frequency Control</h3>
+          <p>Separated placement rules into a pure C# <code>AdPolicyController</code> for easy tuning and testing.</p>
+          <ul>
+            <li><strong>Rewarded Ads:</strong> Player-triggered extra hints (daily cap), 3-level box theme trials, and bonus coins.</li>
+            <li><strong>Interstitial Guardrails:</strong> Disabled for Remove-Ads users, tutorials, and first 5 wins; capped at 1 ad per 3 wins + 180s cooldown, and reset after watching any Rewarded Ad.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>3. Unity IAP v5 (Play Billing)</h3>
+          <p>Built on Unity IAP v5.1.2 <code>StoreController</code> behind <code>IIapService</code>.</p>
+          <ul>
+            <li>Supports 4 SKUs: <code>bento_remove_ads</code>, <code>bento_starter_bundle</code>, <code>bento_hints_5</code>, and <code>bento_hints_20</code>.</li>
+            <li>Subscribes to store events before <code>Connect()</code>, grants items idempotently in <code>OnPurchasePending</code> prior to <code>ConfirmPurchase</code>, and supports Restore Purchases.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS & EDUCATION -->
+    <section class="section" id="skills" aria-label="Skills and Education">
+      <div class="section-head">
+        <h2>Skills &amp; Education</h2>
+        <p>Combining Unity C# development fundamentals with formal Graphic Design training.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <div class="skill-group">
+            <strong>Engine &amp; Programming</strong>
+            <span>Unity (Unity 6, 2D/3D, URP 2D), C# (OOP, Async/Await with UniTask), Git &amp; GitHub (branching, Git LFS)</span>
+          </div>
+          <div class="skill-group">
+            <strong>UI, Animation &amp; Visual Integration</strong>
+            <span>Unity uGUI, UI Toolkit (UXML/USS), PrimeTween (similar to DOTween), Safe Area layout, SpriteAtlas, Audio &amp; Haptics</span>
+          </div>
+          <div class="skill-group">
+            <strong>Mobile SDKs &amp; Android Publishing</strong>
+            <span>Google Mobile Ads (AdMob v11.7 + UMP Consent), Unity IAP v5 (Google Play Billing), Android AAB/APK signing, ASTC texture optimization, Google Play Console (Closed Testing)</span>
+          </div>
+          <div class="skill-group">
+            <strong>Design &amp; Languages</strong>
+            <span>Graphic Design background (layout, color balance, readable mobile UI), English (technical documentation reading), Vietnamese (Native)</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <div class="edu-block">
+            <h4>FPT Polytechnic College</h4>
+            <p>Major: Game Programming &bull; <strong>Current Student</strong></p>
+          </div>
+          <div class="edu-block">
+            <h4>Hung Yen University of Technology and Education (UTEHY)</h4>
+            <p>Major: Graphic Design &bull; <strong>Graduated</strong></p>
+          </div>
+          <h3 style="margin-top: 18px;">Contact &amp; Availability</h3>
+          <p style="margin-bottom: 6px;">Available for <strong>full-time onsite Intern Unity Developer</strong> in Hanoi.</p>
+          <p style="margin-bottom: 0;">Email: <a href="mailto:tungvu424@gmail.com"><strong>tungvu424@gmail.com</strong></a><br />GitHub: <a href="https://github.com/tungvu373" target="_blank" rel="noopener noreferrer"><strong>github.com/tungvu373</strong></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Vu Khanh Tung &bull; Hanoi, Vietnam</span>
+      <div class="footer-links">
+        <a href="https://github.com/tungvu373" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://youtube.com/shorts/uDMM0SZkXUE" target="_blank" rel="noopener noreferrer">Bento Master Demo</a>
+        <a href="mailto:tungvu424@gmail.com">tungvu424@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
