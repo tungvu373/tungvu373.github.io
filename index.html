@@ -370,6 +370,27 @@
       color: var(--primary);
     }
 
+    /* Landscape 16:9 gallery for 3D projects */
+    .gallery-wide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .shot-wide-img {
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1a2420;
+    }
+    .shot-wide-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Contribution boxes */
     .contrib-grid {
       display: grid;
@@ -507,6 +528,7 @@
       .hero { padding: 24px 20px; }
       .project-body { padding: 20px; }
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-wide { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -532,7 +554,7 @@
       <div class="status-pill">Seeking Full-Time Intern Unity Developer &bull; Hanoi</div>
       <h1>Vu Khanh Tung &mdash; Unity Developer</h1>
       <p class="hero-sub">
-        Game Programming student at <strong>FPT Polytechnic College</strong> with a graduated background in <strong>Graphic Design (UTEHY)</strong>. I build 2D puzzle and 3D gameplay systems in Unity (C#), polish mobile UI &amp; animations, integrate Google AdMob / Unity IAP SDKs, and prepare Android builds for Google Play.
+        Game Programming student at <strong>FPT Polytechnic College</strong> with a <strong>Graphic Design background (UTEHY)</strong> and <strong>NIC &times; Samsung AI certification</strong>. I build 2D puzzle and 3D gameplay systems in Unity (C#), polish mobile UI &amp; animations, integrate Google AdMob / Unity IAP SDKs, and manage Unity projects cleanly with Git &amp; Git LFS.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#projects">View Game Projects</a>
@@ -653,13 +675,14 @@
           <div class="project-top">
             <div class="project-title-wrap">
               <div class="tag-row">
-                <span class="badge badge-accent">Unity Gameplay Developer</span>
-                <span class="badge">School Team Project (2 Developers)</span>
+                <span class="badge badge-accent">Lead Unity Developer</span>
+                <span class="badge">School Project</span>
                 <span class="badge">Public GitHub &bull; 106 Commits</span>
+                <span class="badge">Git &amp; Git LFS</span>
               </div>
               <h3>Khí Vận Chi Tử &mdash; 3D Idle Cultivation RPG (Unity 6)</h3>
               <p class="project-lead">
-                A 3D Idle Cultivation RPG built in Unity 6 as a 2-person school project at FPT Polytechnic (<code>@tungvu373</code> &amp; <code>@vuongquan123</code>), featuring autonomous 3D flying-sword combat, skills, overworld acts, and dungeon Boss encounters.
+                A 3D Idle Cultivation RPG built in Unity 6 as a school project at FPT Polytechnic, featuring autonomous 3D flying-sword combat, active skills, cultivation &amp; sword-merging systems, Boss encounters, and playable WebGL / Android builds.
               </p>
             </div>
           </div>
@@ -668,26 +691,48 @@
             <span class="chip">Unity 6 (3D)</span>
             <span class="chip">C# (OOP)</span>
             <span class="chip">UI Toolkit (UXML / USS)</span>
-            <span class="chip">Git &amp; Git LFS</span>
+            <span class="chip">WebGL &amp; Android Builds</span>
+            <span class="chip">Git Branching &amp; Git LFS</span>
           </div>
 
-          <div class="btn-row" style="margin-bottom: 14px;">
+          <div class="btn-row" style="margin-bottom: 10px;">
             <a class="btn btn-dark" href="https://github.com/tungvu373/KhiVanChiTu" target="_blank" rel="noopener noreferrer">View Source Code on GitHub &rarr;</a>
+            <a class="btn btn-outline" href="mailto:tungvu424@gmail.com?subject=Request%20Khi%20Van%20Chi%20Tu%20Demo%20Video">Request Full Gameplay Video (MP4)</a>
+          </div>
+
+          <div class="gallery-title">In-Game Screenshots (Real Unity 6 WebGL Build &bull; 165 FPS)</div>
+          <div class="gallery-wide">
+            <figure class="shot">
+              <div class="shot-wide-img"><img src="./img/kvct-1-char.svg" alt="Khí Vận Chi Tử character selection scene" width="768" height="432" loading="lazy" /></div>
+              <figcaption>Character Selection &amp; Celestial Lobby</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-wide-img"><img src="./img/kvct-2-combat.svg" alt="3D flying-sword combat against spirit wolves" width="768" height="432" loading="lazy" /></div>
+              <figcaption>3D Flying-Sword (Phi Kiếm) Combat &amp; Skills</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-wide-img"><img src="./img/kvct-3-cultivation.svg" alt="Cultivation and Sword Path UI Toolkit menu" width="768" height="432" loading="lazy" /></div>
+              <figcaption>Cultivation &amp; Sword-Merging Systems (UI Toolkit)</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-wide-img"><img src="./img/kvct-4-world.svg" alt="Combat VFX bursts and World Modes drawer" width="768" height="432" loading="lazy" /></div>
+              <figcaption>Combat VFX Bursts &amp; World / Dungeon Modes</figcaption>
+            </figure>
           </div>
 
           <div class="contrib-grid">
             <div class="contrib-box">
-              <h4>My Personal Contribution (Gameplay &amp; Combat)</h4>
+              <h4>Core Gameplay, Combat &amp; UI Systems</h4>
               <ul>
-                <li>Implemented core <strong>3D flying-sword (<em>Phi Kiếm</em>) autonomous combat</strong> behavior and unlockable active combat skills in C#.</li>
-                <li>Built monster spawning, combat state flow, and <strong>Boss encounter mechanics</strong> (including Boss shield phases) across overworld acts and dungeon scenes.</li>
+                <li>Built the core <strong>3D flying-sword (<em>Phi Kiếm</em>) autonomous combat</strong> loop, unlockable active combat skills, dash/slash controls, and Boss encounter behaviors (including shield phases).</li>
+                <li>Implemented cultivation, sword-merging, and world/dungeon menus using <strong>UI Toolkit (UXML/USS)</strong> alongside WebGL and Android builds running smoothly at high frame rates.</li>
               </ul>
             </div>
             <div class="contrib-box">
-              <h4>Team Collaboration &amp; Workflow</h4>
+              <h4>Git Source Control &amp; Repo Management</h4>
               <ul>
-                <li>Collaborated with 1 teammate (<code>@vuongquan123</code>) using Git branches and <strong>Git LFS</strong> across 106+ commits.</li>
-                <li>Connected gameplay scripts cleanly with project scenes, prefabs, and UI overlays while resolving merge conflicts and gameplay bugs.</li>
+                <li>Managed <strong>106+ commits</strong> across structured branches (<code>main</code>, <code>develop</code>, feature &amp; Android/WebGL release branches) to isolate features and keep builds reproducible.</li>
+                <li>Configured <strong>Git LFS</strong> (<code>.gitattributes</code>) to track binary textures, 3D models, audio, and fonts (<code>.png</code>, <code>.fbx</code>, <code>.wav</code>, <code>.ttf</code>) cleanly without bloating Git history.</li>
               </ul>
             </div>
           </div>
@@ -752,19 +797,27 @@
             <span>Google Mobile Ads (AdMob v11.7 + UMP Consent), Unity IAP v5 (Google Play Billing), Android AAB/APK signing, ASTC texture optimization, Google Play Console (Closed Testing)</span>
           </div>
           <div class="skill-group">
+            <strong>AI-Assisted Development (Balanced &amp; Verified)</strong>
+            <span>Use AI tools to speed up prototyping, editor helpers, asset iteration, and debugging &mdash; while manually reviewing, refactoring, and validating all gameplay logic, UI, and SDK behavior in Unity (never blind copy-paste).</span>
+          </div>
+          <div class="skill-group">
             <strong>Design &amp; Languages</strong>
             <span>Graphic Design background (layout, color balance, readable mobile UI), English (technical documentation reading), Vietnamese (Native)</span>
           </div>
         </div>
         <div class="card">
-          <h3>Education</h3>
+          <h3>Education &amp; Certifications</h3>
           <div class="edu-block">
             <h4>FPT Polytechnic College</h4>
             <p>Major: Game Programming &bull; <strong>Current Student</strong></p>
           </div>
           <div class="edu-block">
             <h4>Hung Yen University of Technology and Education (UTEHY)</h4>
-            <p>Major: Graphic Design &bull; <strong>Graduated</strong></p>
+            <p>Graphic Design &bull; <strong>Completed Core Coursework</strong> (transitioned to Game Programming)</p>
+          </div>
+          <div class="edu-block" style="border-left-color: var(--primary);">
+            <h4>Artificial Intelligence (AI) Course Certificate</h4>
+            <p><strong>NIC &times; Samsung Innovation Campus</strong> &bull; AI fundamentals &amp; practical application</p>
           </div>
           <h3 style="margin-top: 18px;">Contact &amp; Availability</h3>
           <p style="margin-bottom: 6px;">Available for <strong>full-time onsite Intern Unity Developer</strong> in Hanoi.</p>
